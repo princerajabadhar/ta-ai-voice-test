@@ -3,1026 +3,994 @@
 
 <head>
 
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0">
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0">
 
-  <meta
-    name="theme-color"
-    content="#030711">
+<title>
+  AI Voice Agent
+</title>
 
-  <title>
-    AI Voice Agent
-  </title>
+<style>
 
+:root {
 
-  <style>
+  --bg:
+    #030711;
 
-    :root {
+  --cyan:
+    #5ee7ff;
 
-      --bg:
-        #030711;
+  --blue:
+    #5b91ff;
 
-      --cyan:
-        #5ee7ff;
+  --violet:
+    #9b89ff;
 
-      --cyan-bright:
-        #8ff2ff;
+  --green:
+    #65e8b3;
 
-      --blue:
-        #5b91ff;
+  --white:
+    #ffffff;
 
-      --violet:
-        #9b89ff;
+  --muted:
+    #b9c8da;
 
-      --green:
-        #65e8b3;
+}
 
-      --white:
-        #ffffff;
+* {
 
-      --muted:
-        #b9c8da;
+  box-sizing:
+    border-box;
 
-    }
+}
 
+html,
+body {
 
-    * {
-      box-sizing: border-box;
-    }
+  width:
+    100%;
 
+  height:
+    100%;
 
-    html,
-    body {
+  margin:
+    0;
 
-      width: 100%;
-      height: 100%;
+  overflow:
+    hidden;
 
-      margin: 0;
+  background:
+    var(--bg);
 
-      overflow: hidden;
+  color:
+    white;
 
-      background:
-        var(--bg);
+  font-family:
+    Inter,
+    Arial,
+    sans-serif;
 
-      color:
-        var(--white);
+}
 
-      font-family:
-        Inter,
-        Arial,
-        sans-serif;
+body {
 
-    }
+  display:
+    grid;
 
+  place-items:
+    center;
 
-    body {
+}
 
-      display:
-        grid;
+.background {
 
-      place-items:
-        center;
+  position:
+    fixed;
 
-    }
+  inset:
+    0;
 
+  overflow:
+    hidden;
 
-    /* =======================================================
-       BACKGROUND
-       ======================================================= */
+  pointer-events:
+    none;
 
-    .background {
+  background:
 
-      position:
-        fixed;
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(24,100,150,.22),
+      transparent 43%
+    ),
 
-      inset:
-        0;
+    radial-gradient(
+      circle at 8% 45%,
+      rgba(94,231,255,.08),
+      transparent 30%
+    ),
 
-      overflow:
-        hidden;
+    radial-gradient(
+      circle at 92% 55%,
+      rgba(155,137,255,.08),
+      transparent 30%
+    ),
 
-      pointer-events:
-        none;
+    linear-gradient(
+      135deg,
+      #02050b,
+      #06111f 50%,
+      #02050b
+    );
 
-      background:
+}
 
-        radial-gradient(
-          circle at 50% 50%,
-          rgba(24,100,150,.22),
-          transparent 43%
-        ),
+.grid {
 
-        radial-gradient(
-          circle at 8% 45%,
-          rgba(94,231,255,.08),
-          transparent 30%
-        ),
+  position:
+    absolute;
 
-        radial-gradient(
-          circle at 92% 55%,
-          rgba(155,137,255,.08),
-          transparent 30%
-        ),
+  inset:
+    -20%;
 
-        linear-gradient(
-          135deg,
-          #02050b,
-          #06111f 50%,
-          #02050b
-        );
+  background-image:
 
-    }
+    linear-gradient(
+      rgba(94,231,255,.025)
+      1px,
+      transparent 1px
+    ),
 
+    linear-gradient(
+      90deg,
+      rgba(94,231,255,.025)
+      1px,
+      transparent 1px
+    );
 
-    .grid {
+  background-size:
+    60px 60px;
 
-      position:
-        absolute;
+  transform:
+    perspective(700px)
+    rotateX(62deg)
+    translateY(15%);
 
-      inset:
-        -20%;
+  animation:
+    gridMove 18s linear infinite;
 
-      background-image:
+}
 
-        linear-gradient(
-          rgba(94,231,255,.025)
-          1px,
-          transparent 1px
-        ),
+@keyframes gridMove {
 
-        linear-gradient(
-          90deg,
-          rgba(94,231,255,.025)
-          1px,
-          transparent 1px
-        );
+  from {
 
-      background-size:
-        60px 60px;
+    transform:
+      perspective(700px)
+      rotateX(62deg)
+      translateY(15%);
 
-      transform:
-        perspective(700px)
-        rotateX(62deg)
-        translateY(15%);
+  }
 
-      animation:
-        gridMove 18s linear infinite;
+  to {
 
-    }
+    transform:
+      perspective(700px)
+      rotateX(62deg)
+      translateY(23%);
 
+  }
 
-    @keyframes gridMove {
+}
 
-      from {
+.ambient {
 
-        transform:
-          perspective(700px)
-          rotateX(62deg)
-          translateY(15%);
+  position:
+    absolute;
 
-      }
+  width:
+    40vw;
 
-      to {
+  height:
+    40vw;
 
-        transform:
-          perspective(700px)
-          rotateX(62deg)
-          translateY(23%);
+  border-radius:
+    50%;
 
-      }
+  filter:
+    blur(100px);
 
-    }
+  opacity:
+    .11;
 
+  animation:
+    ambientMove 12s ease-in-out infinite alternate;
 
-    .ambient {
+}
 
-      position:
-        absolute;
+.ambient.one {
 
-      width:
-        38vw;
+  left:
+    -18vw;
 
-      height:
-        38vw;
+  top:
+    10%;
 
-      border-radius:
-        50%;
+  background:
+    var(--cyan);
 
-      filter:
-        blur(100px);
+}
 
-      opacity:
-        .12;
+.ambient.two {
 
-      animation:
-        ambientMove 12s ease-in-out infinite alternate;
+  right:
+    -18vw;
 
-    }
+  bottom:
+    5%;
 
+  background:
+    var(--violet);
 
-    .ambient.one {
+  animation-delay:
+    -5s;
 
-      left:
-        -18vw;
+}
 
-      top:
-        15%;
+@keyframes ambientMove {
 
-      background:
-        var(--cyan);
+  from {
 
-    }
+    transform:
+      translate3d(0,0,0)
+      scale(1);
 
+  }
 
-    .ambient.two {
+  to {
 
-      right:
-        -18vw;
+    transform:
+      translate3d(35px,-25px,0)
+      scale(1.1);
 
-      bottom:
-        10%;
+  }
 
-      background:
-        var(--violet);
+}
 
-      animation-delay:
-        -5s;
+.panel {
 
-    }
+  position:
+    relative;
 
+  z-index:
+    2;
 
-    @keyframes ambientMove {
+  width:
+    min(940px,92vw);
 
-      from {
-        transform:
-          translate3d(0,0,0)
-          scale(1);
-      }
+  min-height:
+    720px;
 
-      to {
-        transform:
-          translate3d(35px,-25px,0)
-          scale(1.1);
-      }
+  padding:
+    50px;
 
-    }
+  display:
+    flex;
 
+  flex-direction:
+    column;
 
-    .particle {
+  align-items:
+    center;
 
-      position:
-        absolute;
+  justify-content:
+    center;
 
-      width:
-        2px;
+  text-align:
+    center;
 
-      height:
-        2px;
+  border:
+    1px solid
+    rgba(94,231,255,.20);
 
-      border-radius:
-        50%;
+  border-radius:
+    32px;
 
-      background:
-        var(--cyan);
+  background:
 
-      box-shadow:
-        0 0 10px var(--cyan);
+    linear-gradient(
+      145deg,
+      rgba(9,23,40,.95),
+      rgba(2,8,16,.98)
+    );
 
-      opacity:
-        .35;
+  box-shadow:
 
-      animation:
-        particleMove linear infinite;
+    0 45px 150px
+    rgba(0,0,0,.65),
 
-    }
+    0 0 100px
+    rgba(94,231,255,.08);
 
+  overflow:
+    hidden;
 
-    @keyframes particleMove {
+}
 
-      from {
+.panel::before {
 
-        transform:
-          translate3d(0,25px,0);
+  content:
+    "";
 
-        opacity:
-          0;
+  position:
+    absolute;
 
-      }
+  top:
+    0;
 
-      15% {
-        opacity:
-          .45;
-      }
+  left:
+    0;
 
-      80% {
-        opacity:
-          .25;
-      }
+  right:
+    0;
 
-      to {
+  height:
+    1px;
 
-        transform:
-          translate3d(90px,-150px,0);
+  background:
 
-        opacity:
-          0;
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(94,231,255,.9),
+      rgba(155,137,255,.8),
+      transparent
+    );
 
-      }
+}
 
-    }
+.eyebrow {
 
+  font-size:
+    13px;
 
-    /* =======================================================
-       PANEL
-       ======================================================= */
+  font-weight:
+    800;
 
-    .panel {
+  letter-spacing:
+    .20em;
 
-      position:
-        relative;
+  text-transform:
+    uppercase;
 
-      z-index:
-        2;
+  color:
+    var(--cyan);
 
-      width:
-        min(900px,92vw);
+  margin-bottom:
+    20px;
 
-      min-height:
-        690px;
+}
 
-      padding:
-        55px;
+h1 {
 
-      display:
-        flex;
+  margin:
+    0;
 
-      flex-direction:
-        column;
+  font-size:
+    clamp(44px,5vw,70px);
 
-      align-items:
-        center;
+  line-height:
+    1;
 
-      justify-content:
-        center;
+  letter-spacing:
+    -.045em;
 
-      text-align:
-        center;
+}
 
-      border:
-        1px solid
-        rgba(94,231,255,.20);
+.subtitle {
 
-      border-radius:
-        32px;
+  max-width:
+    680px;
 
-      background:
+  margin-top:
+    18px;
 
-        linear-gradient(
-          145deg,
-          rgba(9,23,40,.95),
-          rgba(2,8,16,.98)
-        );
+  color:
+    var(--muted);
 
-      box-shadow:
+  font-size:
+    18px;
 
-        0 45px 150px
-        rgba(0,0,0,.65),
+  line-height:
+    1.6;
 
-        0 0 100px
-        rgba(94,231,255,.08);
+}
 
-      overflow:
-        hidden;
+.identity {
 
-    }
+  width:
+    min(620px,100%);
 
+  display:
+    flex;
 
-    .panel::before {
+  gap:
+    12px;
 
-      content:
-        "";
+  margin-top:
+    24px;
 
-      position:
-        absolute;
+}
 
-      top: 0;
-      left: 0;
-      right: 0;
+.identity input {
 
-      height:
-        1px;
+  flex:
+    1;
 
-      background:
+  min-width:
+    0;
 
-        linear-gradient(
-          90deg,
-          transparent,
-          rgba(94,231,255,.9),
-          rgba(155,137,255,.8),
-          transparent
-        );
+  padding:
+    13px 15px;
 
-    }
+  border:
+    1px solid
+    rgba(255,255,255,.12);
 
+  border-radius:
+    11px;
 
-    .eyebrow {
+  background:
+    rgba(255,255,255,.04);
 
-      font-size:
-        13px;
+  color:
+    white;
 
-      font-weight:
-        800;
+  outline:
+    none;
 
-      letter-spacing:
-        .20em;
+}
 
-      text-transform:
-        uppercase;
+.identity input:focus {
 
-      color:
-        var(--cyan);
+  border-color:
+    rgba(94,231,255,.5);
 
-      margin-bottom:
-        22px;
+}
 
-    }
+.identity input::placeholder {
 
+  color:
+    rgba(255,255,255,.4);
 
-    h1 {
+}
 
-      margin:
-        0;
+.orb {
 
-      font-size:
-        clamp(42px,5vw,70px);
+  position:
+    relative;
 
-      line-height:
-        1;
+  width:
+    260px;
 
-      letter-spacing:
-        -.045em;
+  height:
+    260px;
 
-    }
+  margin:
+    28px 0;
 
+  display:
+    grid;
 
-    .subtitle {
+  place-items:
+    center;
 
-      max-width:
-        650px;
+}
 
-      margin-top:
-        18px;
+.orb-ring {
 
-      font-size:
-        18px;
+  position:
+    absolute;
 
-      line-height:
-        1.6;
+  inset:
+    0;
 
-      color:
-        var(--muted);
+  border-radius:
+    50%;
 
-    }
+  border:
+    1px solid
+    rgba(94,231,255,.25);
 
+  animation:
+    orbit 9s linear infinite;
 
-    /* =======================================================
-       ORB
-       ======================================================= */
+}
 
-    .orb {
+.orb-ring:nth-child(2) {
 
-      position:
-        relative;
+  inset:
+    27px;
 
-      width:
-        280px;
+  border-color:
+    rgba(155,137,255,.28);
 
-      height:
-        280px;
+  animation-duration:
+    6s;
 
-      margin:
-        38px 0 28px;
+  animation-direction:
+    reverse;
 
-      display:
-        grid;
+}
 
-      place-items:
-        center;
+.orb-ring:nth-child(3) {
 
-    }
+  inset:
+    54px;
 
+  border-color:
+    rgba(101,232,179,.23);
 
-    .orb-core {
+  animation-duration:
+    4s;
 
-      position:
-        relative;
+}
 
-      z-index:
-        3;
+.orb-core {
 
-      width:
-        120px;
+  position:
+    relative;
 
-      height:
-        120px;
+  z-index:
+    2;
 
-      border-radius:
-        50%;
+  width:
+    112px;
 
-      display:
-        grid;
+  height:
+    112px;
 
-      place-items:
-        center;
+  border-radius:
+    50%;
 
-      background:
+  display:
+    grid;
 
-        radial-gradient(
-          circle at 35% 28%,
-          #e4fdff,
-          var(--cyan) 25%,
-          rgba(94,231,255,.20) 67%,
-          transparent 74%
-        );
+  place-items:
+    center;
 
-      border:
-        1px solid
-        rgba(94,231,255,.78);
+  background:
 
-      box-shadow:
+    radial-gradient(
+      circle at 35% 28%,
+      #e4fdff,
+      var(--cyan) 25%,
+      rgba(94,231,255,.17) 67%,
+      transparent 74%
+    );
 
-        0 0 40px
-        rgba(94,231,255,.62),
+  border:
+    1px solid
+    rgba(94,231,255,.8);
 
-        0 0 110px
-        rgba(94,231,255,.25);
+  box-shadow:
 
-      transition:
-        transform .3s ease,
-        box-shadow .3s ease;
+    0 0 40px
+    rgba(94,231,255,.65),
 
-    }
+    0 0 110px
+    rgba(94,231,255,.25);
 
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
 
-    .orb-core span {
+}
 
-      font-size:
-        29px;
+.orb-core span {
 
-      font-weight:
-        800;
+  color:
+    #05212a;
 
-      color:
-        #05212a;
+  font-size:
+    29px;
 
-    }
+  font-weight:
+    800;
 
+}
 
-    .orb-ring {
+.orb.live .orb-core {
 
-      position:
-        absolute;
+  transform:
+    scale(1.10);
 
-      inset:
-        0;
+  box-shadow:
 
-      border-radius:
-        50%;
+    0 0 55px
+    rgba(94,231,255,.82),
 
-      border:
-        1px solid
-        rgba(94,231,255,.25);
+    0 0 145px
+    rgba(94,231,255,.35);
 
-      animation:
-        orbit 9s linear infinite;
+}
 
-    }
+.orb.speaking .orb-core {
 
+  transform:
+    scale(1.18);
 
-    .orb-ring:nth-child(2) {
+  box-shadow:
 
-      inset:
-        28px;
+    0 0 60px
+    rgba(155,137,255,.82),
 
-      border-color:
-        rgba(155,137,255,.28);
+    0 0 150px
+    rgba(155,137,255,.34);
 
-      animation-duration:
-        6s;
+}
 
-      animation-direction:
-        reverse;
+@keyframes orbit {
 
-    }
+  to {
 
+    transform:
+      rotate(360deg);
 
-    .orb-ring:nth-child(3) {
+  }
 
-      inset:
-        57px;
+}
 
-      border-color:
-        rgba(101,232,179,.23);
+.status {
 
-      animation-duration:
-        4s;
+  display:
+    flex;
 
-    }
+  align-items:
+    center;
 
+  gap:
+    10px;
 
-    .orb.live .orb-core {
+  font-size:
+    19px;
 
-      transform:
-        scale(1.1);
+  font-weight:
+    700;
 
-      box-shadow:
+}
 
-        0 0 55px
-        rgba(94,231,255,.82),
+.status-dot {
 
-        0 0 145px
-        rgba(94,231,255,.35);
+  width:
+    9px;
 
-    }
+  height:
+    9px;
 
+  border-radius:
+    50%;
 
-    .orb.speaking .orb-core {
+  background:
+    rgba(255,255,255,.25);
 
-      transform:
-        scale(1.17);
+}
 
-      box-shadow:
+.status-dot.live {
 
-        0 0 60px
-        rgba(155,137,255,.82),
+  background:
+    var(--cyan);
 
-        0 0 150px
-        rgba(155,137,255,.34);
+  box-shadow:
+    0 0 10px var(--cyan),
+    0 0 24px rgba(94,231,255,.6);
 
-    }
+  animation:
+    statusPulse 1.4s ease-in-out infinite;
 
+}
 
-    @keyframes orbit {
+@keyframes statusPulse {
 
-      from {
-        transform:
-          rotate(0deg);
-      }
+  50% {
+    transform:
+      scale(1.25);
+  }
 
-      to {
-        transform:
-          rotate(360deg);
-      }
+}
 
-    }
+.detail {
 
+  width:
+    100%;
 
-    /* =======================================================
-       STATUS
-       ======================================================= */
+  max-width:
+    700px;
 
-    .status {
+  min-height:
+    46px;
 
-      display:
-        flex;
+  margin-top:
+    10px;
 
-      align-items:
-        center;
+  color:
+    var(--muted);
 
-      justify-content:
-        center;
+  font-size:
+    16px;
 
-      gap:
-        10px;
+  line-height:
+    1.5;
 
-      font-size:
-        19px;
+}
 
-      font-weight:
-        700;
+.transcript {
 
-      min-height:
-        30px;
+  width:
+    100%;
 
-    }
+  max-width:
+    740px;
 
+  height:
+    135px;
 
-    .status-dot {
+  margin-top:
+    15px;
 
-      width:
-        9px;
+  padding:
+    16px;
 
-      height:
-        9px;
+  overflow:
+    auto;
 
-      border-radius:
-        50%;
+  border:
+    1px solid
+    rgba(255,255,255,.08);
 
-      background:
-        rgba(255,255,255,.25);
+  border-radius:
+    14px;
 
-    }
+  background:
+    rgba(255,255,255,.025);
 
+  text-align:
+    left;
 
-    .status-dot.live {
+  font-size:
+    14px;
 
-      background:
-        var(--cyan);
+  line-height:
+    1.55;
 
-      box-shadow:
-        0 0 10px var(--cyan),
-        0 0 24px rgba(94,231,255,.6);
+  color:
+    rgba(255,255,255,.73);
 
-      animation:
-        statusPulse 1.4s ease-in-out infinite;
+}
 
-    }
+.transcript:empty {
 
+  display:
+    none;
 
-    @keyframes statusPulse {
+}
 
-      0%,100% {
-        transform:
-          scale(.8);
-        opacity:
-          .6;
-      }
+.line {
 
-      50% {
-        transform:
-          scale(1.25);
-        opacity:
-          1;
-      }
+  margin-bottom:
+    8px;
 
-    }
+}
 
+.line strong {
 
-    .detail {
+  color:
+    white;
 
-      max-width:
-        680px;
+}
 
-      min-height:
-        48px;
+.actions {
 
-      margin-top:
-        10px;
+  display:
+    flex;
 
-      color:
-        var(--muted);
+  gap:
+    12px;
 
-      line-height:
-        1.5;
+  margin-top:
+    24px;
 
-      font-size:
-        16px;
+}
 
-    }
+button {
 
+  padding:
+    15px 24px;
 
-    /* =======================================================
-       TRANSCRIPT
-       ======================================================= */
+  border:
+    1px solid
+    rgba(255,255,255,.13);
 
-    .transcript {
+  border-radius:
+    12px;
 
-      width:
-        100%;
+  background:
+    rgba(255,255,255,.06);
 
-      max-width:
-        720px;
+  color:
+    white;
 
-      height:
-        125px;
+  font-size:
+    14px;
 
-      margin-top:
-        20px;
+  font-weight:
+    800;
 
-      padding:
-        16px 18px;
+  letter-spacing:
+    .04em;
 
-      overflow:
-        auto;
+  cursor:
+    pointer;
 
-      border:
-        1px solid
-        rgba(255,255,255,.08);
+}
 
-      border-radius:
-        14px;
+button:hover {
 
-      background:
-        rgba(255,255,255,.025);
+  background:
+    rgba(255,255,255,.10);
 
-      text-align:
-        left;
+}
 
-      font-size:
-        14px;
+button.primary {
 
-      line-height:
-        1.55;
+  border:
+    0;
 
-      color:
-        rgba(255,255,255,.72);
+  background:
 
-    }
+    linear-gradient(
+      135deg,
+      var(--cyan),
+      var(--blue)
+    );
 
+  color:
+    #03101a;
 
-    .transcript:empty {
-      display:
-        none;
-    }
+  box-shadow:
+    0 15px 50px
+    rgba(94,231,255,.20);
 
+}
 
-    .line {
-      margin-bottom:
-        8px;
-    }
+button:disabled {
 
+  opacity:
+    .45;
 
-    .line strong {
-      color:
-        white;
-    }
+  cursor:
+    not-allowed;
 
+}
 
-    /* =======================================================
-       ACTIONS
-       ======================================================= */
+.error {
 
-    .actions {
+  width:
+    min(740px,100%);
 
-      display:
-        flex;
+  margin-top:
+    14px;
 
-      gap:
-        12px;
+  color:
+    #ffb6b6;
 
-      margin-top:
-        25px;
+  font-size:
+    13px;
 
-    }
+  line-height:
+    1.5;
 
+}
 
-    button {
+.success {
 
-      padding:
-        16px 25px;
+  display:
+    none;
 
-      border-radius:
-        12px;
+  text-align:
+    center;
 
-      border:
-        1px solid
-        rgba(255,255,255,.13);
+}
 
-      background:
-        rgba(255,255,255,.06);
+.success.show {
 
-      color:
-        white;
+  display:
+    block;
 
-      font-size:
-        14px;
+}
 
-      font-weight:
-        800;
+.success-icon {
 
-      letter-spacing:
-        .04em;
+  font-size:
+    72px;
 
-      cursor:
-        pointer;
+  color:
+    var(--green);
 
-      transition:
-        transform .2s ease,
-        background .2s ease,
-        border-color .2s ease;
+  text-shadow:
+    0 0 35px
+    rgba(101,232,179,.45);
 
-    }
+}
 
+.success h2 {
 
-    button:hover {
+  font-size:
+    42px;
 
-      transform:
-        translateY(-2px);
+  margin:
+    15px 0 10px;
 
-      background:
-        rgba(255,255,255,.10);
+}
 
-      border-color:
-        rgba(94,231,255,.30);
+.success p {
 
-    }
+  color:
+    var(--muted);
 
+  font-size:
+    17px;
 
-    button.primary {
+}
 
-      border:
-        0;
+@media(max-width:700px) {
 
-      color:
-        #03101a;
+  .panel {
 
-      background:
+    width:
+      94vw;
 
-        linear-gradient(
-          135deg,
-          var(--cyan),
-          var(--blue)
-        );
+    min-height:
+      94vh;
 
-      box-shadow:
-        0 15px 50px
-        rgba(94,231,255,.20);
+    padding:
+      25px 18px;
 
-    }
+  }
 
+  .identity {
 
-    button:disabled {
+    flex-direction:
+      column;
 
-      opacity:
-        .45;
+  }
 
-      cursor:
-        not-allowed;
+  .orb {
 
-      transform:
-        none;
+    width:
+      205px;
 
-    }
+    height:
+      205px;
 
+  }
 
-    .error {
+  .orb-core {
 
-      max-width:
-        720px;
+    width:
+      88px;
 
-      margin-top:
-        18px;
+    height:
+      88px;
 
-      color:
-        #ffb6b6;
+  }
 
-      font-size:
-        14px;
+}
 
-      line-height:
-        1.55;
-
-    }
-
-
-    @media (max-width:700px) {
-
-      .panel {
-
-        width:
-          94vw;
-
-        min-height:
-          90vh;
-
-        padding:
-          30px 20px;
-
-      }
-
-      .orb {
-
-        width:
-          220px;
-
-        height:
-          220px;
-
-      }
-
-      .orb-core {
-
-        width:
-          95px;
-
-        height:
-          95px;
-
-      }
-
-      .transcript {
-
-        height:
-          100px;
-
-      }
-
-    }
-
-  </style>
+</style>
 
 </head>
 
@@ -1035,9 +1003,8 @@
   <div class="grid"></div>
 
   <div class="ambient one"></div>
-  <div class="ambient two"></div>
 
-  <div id="particles"></div>
+  <div class="ambient two"></div>
 
 </div>
 
@@ -1045,98 +1012,150 @@
 <main class="panel">
 
 
-  <div class="eyebrow">
-    TALENT ACQUISITION × AI
-  </div>
-
-
-  <h1>
-    AI Voice Agent
-  </h1>
-
-
-  <div class="subtitle">
-
-    Share an idea, a pain point, or something you'd like
-    us to explore around AI and automation.
-
-  </div>
-
-
   <div
-    id="orb"
-    class="orb">
+    id="conversationView"
+    style="
+      width:100%;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    ">
 
-    <div class="orb-ring"></div>
-    <div class="orb-ring"></div>
-    <div class="orb-ring"></div>
 
-    <div class="orb-core">
-      <span>AI</span>
+    <div class="eyebrow">
+      TALENT ACQUISITION × AI
     </div>
 
-  </div>
+
+    <h1>
+      AI Voice Agent
+    </h1>
 
 
-  <div class="status">
+    <div class="subtitle">
 
-    <span
-      id="statusDot"
-      class="status-dot">
-    </span>
+      Share an idea, a pain point, or something
+      you'd like us to explore around AI and automation.
 
-    <span
-      id="statusText">
+    </div>
 
-      Ready
 
-    </span>
+    <div class="identity">
+
+      <input
+        id="name"
+        type="text"
+        placeholder="Your name (optional)"
+        autocomplete="name">
+
+
+      <input
+        id="email"
+        type="email"
+        placeholder="Email (optional)"
+        autocomplete="email">
+
+    </div>
+
+
+    <div
+      id="orb"
+      class="orb">
+
+      <div class="orb-ring"></div>
+      <div class="orb-ring"></div>
+      <div class="orb-ring"></div>
+
+      <div class="orb-core">
+        <span>AI</span>
+      </div>
+
+    </div>
+
+
+    <div class="status">
+
+      <span
+        id="statusDot"
+        class="status-dot">
+      </span>
+
+      <span
+        id="statusText">
+
+        Ready
+
+      </span>
+
+    </div>
+
+
+    <div
+      id="detail"
+      class="detail">
+
+      Enter your name and email if you'd like us
+      to know who shared the idea, then start the conversation.
+
+    </div>
+
+
+    <div
+      id="transcript"
+      class="transcript">
+    </div>
+
+
+    <div class="actions">
+
+      <button
+        id="startButton"
+        class="primary"
+        onclick="startVoice()">
+
+        START CONVERSATION
+
+      </button>
+
+
+      <button
+        id="finishButton"
+        onclick="finishConversation()"
+        disabled>
+
+        FINISH
+
+      </button>
+
+    </div>
+
+
+    <div
+      id="error"
+      class="error">
+    </div>
+
 
   </div>
 
 
   <div
-    id="detail"
-    class="detail">
+    id="successView"
+    class="success">
 
-    Click start and speak naturally.
+    <div class="success-icon">
+      ✓
+    </div>
 
-  </div>
+    <h2>
+      Idea captured.
+    </h2>
 
+    <p>
+      Thanks for sharing.
+      Your input has been saved for our team to review.
+    </p>
 
-  <div
-    id="transcript"
-    class="transcript">
-  </div>
-
-
-  <div class="actions">
-
-    <button
-      id="startButton"
-      class="primary"
-      onclick="startVoice()">
-
-      START CONVERSATION
-
-    </button>
-
-
-    <button
-      id="endButton"
-      onclick="endVoice()"
-      disabled>
-
-      END
-
-    </button>
-
-  </div>
-
-
-  <div
-    id="error"
-    class="error">
   </div>
 
 
@@ -1145,41 +1164,68 @@
 
 <script>
 
+
 /* =========================================================
    CONFIG
    ========================================================= */
 
 /*
- * REPLACE this with your Cloudflare Worker URL.
+ * YOUR CLOUDFLARE WORKER
  *
- * Example:
- *
- * https://ta-ai-voice-relay.username.workers.dev/realtime
+ * Replace only this URL.
  */
 
 const WORKER_URL =
-  "https://ta-ai-voice-relay.prince-rajabadha.workers.dev/realtime";
+  "https://ta-ai-voice-relay.prince-rajabadha.workers.dev";
+
+
+const REALTIME_URL =
+  WORKER_URL +
+  "/realtime";
+
+
+const ANALYZE_URL =
+  WORKER_URL +
+  "/analyze";
 
 
 /* =========================================================
    STATE
    ========================================================= */
 
-let peerConnection = null;
+let peerConnection =
+  null;
 
-let dataChannel = null;
+let dataChannel =
+  null;
 
-let microphoneStream = null;
+let microphoneStream =
+  null;
 
-let remoteAudio = null;
+let remoteAudio =
+  null;
 
-let connected = false;
+let connected =
+  false;
 
-let starting = false;
+let starting =
+  false;
+
+let finishing =
+  false;
+
+let sessionId =
+  "";
+
+let startedAt =
+  0;
+
+let transcript =
+  [];
 
 
 /* =========================================================
-   UI
+   STATUS
    ========================================================= */
 
 function setStatus(
@@ -1227,6 +1273,10 @@ function setStatus(
 }
 
 
+/* =========================================================
+   ERROR
+   ========================================================= */
+
 function showError(
   message
 ) {
@@ -1254,9 +1304,27 @@ function addTranscript(
     ).trim();
 
 
-  if (!clean) {
+  if (
+    !clean
+  ) {
+
     return;
+
   }
+
+
+  transcript.push({
+
+    speaker:
+      speaker,
+
+    text:
+      clean,
+
+    timestamp:
+      new Date().toISOString()
+
+  });
 
 
   const container =
@@ -1339,34 +1407,38 @@ async function startVoice() {
 
   try {
 
-
-    /* -----------------------------------------------------
-       1. CHECK WORKER URL
-       ----------------------------------------------------- */
-
-    if (
-      WORKER_URL.includes(
-        "PASTE_YOUR"
-      )
-    ) {
-
-      throw new Error(
-        "Please add your Cloudflare Worker /realtime URL."
-      );
-
-    }
+    sessionId =
+      "voice_" +
+      Date.now() +
+      "_" +
+      Math.random()
+        .toString(36)
+        .substring(2,9);
 
 
-    /* -----------------------------------------------------
-       2. MICROPHONE
-       ----------------------------------------------------- */
+    startedAt =
+      Date.now();
+
+
+    transcript =
+      [];
+
+
+    document.getElementById(
+      "transcript"
+    ).innerHTML =
+      "";
+
 
     setStatus(
       "Microphone",
-      "Please allow microphone access.",
-      false
+      "Please allow microphone access."
     );
 
+
+    /* -----------------------------------------------------
+       MICROPHONE
+       ----------------------------------------------------- */
 
     microphoneStream =
       await navigator
@@ -1395,21 +1467,15 @@ async function startVoice() {
 
 
     /* -----------------------------------------------------
-       3. PEER CONNECTION
+       PEER CONNECTION
        ----------------------------------------------------- */
-
-    setStatus(
-      "Preparing",
-      "Creating realtime voice connection…"
-    );
-
 
     peerConnection =
       new RTCPeerConnection();
 
 
     /* -----------------------------------------------------
-       4. RECEIVE AI AUDIO
+       AUDIO OUTPUT
        ----------------------------------------------------- */
 
     remoteAudio =
@@ -1421,7 +1487,6 @@ async function startVoice() {
     remoteAudio.autoplay =
       true;
 
-
     remoteAudio.playsInline =
       true;
 
@@ -1432,10 +1497,10 @@ async function startVoice() {
 
 
     peerConnection.ontrack =
-      function(event) {
+      event => {
 
         console.log(
-          "✓ Remote audio received."
+          "✓ Remote audio track received."
         );
 
 
@@ -1467,7 +1532,7 @@ async function startVoice() {
 
 
     /* -----------------------------------------------------
-       5. ADD MICROPHONE
+       MICROPHONE TRACK
        ----------------------------------------------------- */
 
     microphoneStream
@@ -1486,7 +1551,7 @@ async function startVoice() {
 
 
     /* -----------------------------------------------------
-       6. DATA CHANNEL
+       DATA CHANNEL
        ----------------------------------------------------- */
 
     dataChannel =
@@ -1497,12 +1562,7 @@ async function startVoice() {
 
 
     dataChannel.onopen =
-      function() {
-
-        console.log(
-          "✓ Realtime data channel opened."
-        );
-
+      () => {
 
         connected =
           true;
@@ -1517,15 +1577,10 @@ async function startVoice() {
 
 
         document.getElementById(
-          "endButton"
+          "finishButton"
         ).disabled =
           false;
 
-
-        /*
-         * Tell the realtime model to
-         * produce the opening response.
-         */
 
         sendRealtimeEvent({
 
@@ -1538,7 +1593,7 @@ async function startVoice() {
 
 
     dataChannel.onmessage =
-      function(event) {
+      event => {
 
         try {
 
@@ -1554,10 +1609,12 @@ async function startVoice() {
 
         }
 
-        catch (error) {
+        catch (
+          error
+        ) {
 
           console.error(
-            "Event parsing error:",
+            "Realtime event parsing error:",
             error
           );
 
@@ -1567,10 +1624,10 @@ async function startVoice() {
 
 
     dataChannel.onerror =
-      function(error) {
+      error => {
 
         console.error(
-          "Data channel error:",
+          "Realtime data channel error:",
           error
         );
 
@@ -1583,11 +1640,11 @@ async function startVoice() {
 
 
     /* -----------------------------------------------------
-       7. CREATE SDP OFFER
+       CREATE SDP OFFER
        ----------------------------------------------------- */
 
     setStatus(
-      "Creating connection",
+      "Connecting",
       "Preparing realtime audio…"
     );
 
@@ -1604,7 +1661,7 @@ async function startVoice() {
 
 
     /* -----------------------------------------------------
-       8. WAIT FOR ICE
+       WAIT FOR ICE
        ----------------------------------------------------- */
 
     await waitForIceGathering(
@@ -1624,7 +1681,7 @@ async function startVoice() {
 
 
     /* -----------------------------------------------------
-       9. SEND SDP TO CLOUDFLARE WORKER
+       SEND TO CLOUDFLARE
        ----------------------------------------------------- */
 
     setStatus(
@@ -1635,7 +1692,7 @@ async function startVoice() {
 
     const response =
       await fetch(
-        WORKER_URL,
+        REALTIME_URL,
         {
 
           method:
@@ -1678,25 +1735,10 @@ async function startVoice() {
     }
 
 
-    let result;
-
-    try {
-
-      result =
-        JSON.parse(
-          responseText
-        );
-
-    }
-
-    catch (error) {
-
-      throw new Error(
-        "Voice relay returned invalid JSON: " +
+    const result =
+      JSON.parse(
         responseText
       );
-
-    }
 
 
     if (
@@ -1706,7 +1748,7 @@ async function startVoice() {
 
       throw new Error(
         result.error ||
-        "No SDP answer returned."
+        "Voice relay returned no SDP answer."
       );
 
     }
@@ -1718,7 +1760,7 @@ async function startVoice() {
 
 
     /* -----------------------------------------------------
-       10. COMPLETE WEBRTC
+       COMPLETE WEBRTC
        ----------------------------------------------------- */
 
     await peerConnection
@@ -1741,13 +1783,11 @@ async function startVoice() {
     );
 
 
-    console.log(
-      "✓ Realtime voice connection established."
-    );
-
   }
 
-  catch (error) {
+  catch (
+    error
+  ) {
 
     console.error(
       "Voice connection failed:",
@@ -1762,7 +1802,7 @@ async function startVoice() {
 
     setStatus(
       "Connection failed",
-      "See the error below."
+      "See the message below."
     );
 
 
@@ -1787,7 +1827,7 @@ async function startVoice() {
 
 
 /* =========================================================
-   ICE GATHERING
+   ICE
    ========================================================= */
 
 function waitForIceGathering(
@@ -1809,7 +1849,7 @@ function waitForIceGathering(
       }
 
 
-      const check =
+      const handler =
         function() {
 
           if (
@@ -1819,7 +1859,7 @@ function waitForIceGathering(
 
             pc.removeEventListener(
               "icegatheringstatechange",
-              check
+              handler
             );
 
 
@@ -1832,7 +1872,7 @@ function waitForIceGathering(
 
       pc.addEventListener(
         "icegatheringstatechange",
-        check
+        handler
       );
 
 
@@ -1841,7 +1881,7 @@ function waitForIceGathering(
 
           pc.removeEventListener(
             "icegatheringstatechange",
-            check
+            handler
           );
 
 
@@ -2002,12 +2042,6 @@ function handleRealtimeEvent(
           : "Realtime API error."
       );
 
-
-      setStatus(
-        "AI error",
-        "Please end the session and try again."
-      );
-
       break;
 
   }
@@ -2016,7 +2050,7 @@ function handleRealtimeEvent(
 
 
 /* =========================================================
-   SEND EVENT
+   SEND REALTIME EVENT
    ========================================================= */
 
 function sendRealtimeEvent(
@@ -2044,30 +2078,199 @@ function sendRealtimeEvent(
 
 
 /* =========================================================
-   END
+   FINISH
    ========================================================= */
 
-function endVoice() {
+async function finishConversation() {
 
-  cleanupVoice();
+  if (
+    finishing ||
+    !startedAt
+  ) {
+
+    return;
+
+  }
+
+
+  finishing =
+    true;
+
+
+  document.getElementById(
+    "finishButton"
+  ).disabled =
+    true;
 
 
   setStatus(
-    "Session ended",
-    "The voice connection has been closed."
+    "Saving",
+    "Analyzing the conversation and saving your idea…"
   );
 
 
-  document.getElementById(
-    "startButton"
-  ).disabled =
-    false;
+  try {
+
+    const transcriptText =
+      transcript
+        .map(
+          item =>
+            item.speaker +
+            ": " +
+            item.text
+        )
+        .join(
+          "\n\n"
+        );
 
 
-  document.getElementById(
-    "endButton"
-  ).disabled =
-    true;
+    if (
+      !transcriptText.trim()
+    ) {
+
+      throw new Error(
+        "No transcript was captured."
+      );
+
+    }
+
+
+    const durationSeconds =
+      Math.round(
+        (
+          Date.now() -
+          startedAt
+        ) / 1000
+      );
+
+
+    const response =
+      await fetch(
+        ANALYZE_URL,
+        {
+
+          method:
+            "POST",
+
+          headers: {
+
+            "Content-Type":
+              "application/json"
+
+          },
+
+          body:
+            JSON.stringify({
+
+              name:
+                document.getElementById(
+                  "name"
+                ).value.trim(),
+
+              email:
+                document.getElementById(
+                  "email"
+                ).value.trim(),
+
+              transcript:
+                transcriptText,
+
+              sessionId:
+                sessionId,
+
+              durationSeconds:
+                durationSeconds
+
+            })
+
+        }
+      );
+
+
+    const responseText =
+      await response.text();
+
+
+    if (
+      !response.ok
+    ) {
+
+      throw new Error(
+        "Analysis failed (" +
+        response.status +
+        "): " +
+        responseText
+      );
+
+    }
+
+
+    const result =
+      JSON.parse(
+        responseText
+      );
+
+
+    if (
+      !result.success
+    ) {
+
+      throw new Error(
+        result.error ||
+        "Unable to save the idea."
+      );
+
+    }
+
+
+    cleanupVoice();
+
+
+    document.getElementById(
+      "conversationView"
+    ).style.display =
+      "none";
+
+
+    document.getElementById(
+      "successView"
+    ).classList.add(
+      "show"
+    );
+
+  }
+
+  catch (
+    error
+  ) {
+
+    console.error(
+      "Save error:",
+      error
+    );
+
+
+    setStatus(
+      "Couldn't save",
+      "Your conversation could not be saved."
+    );
+
+
+    showError(
+      error.message
+    );
+
+
+    document.getElementById(
+      "finishButton"
+    ).disabled =
+      false;
+
+
+    finishing =
+      false;
+
+  }
 
 }
 
@@ -2103,23 +2306,6 @@ function cleanupVoice() {
   ) {
 
     try {
-
-      peerConnection
-        .getSenders()
-        .forEach(
-          sender => {
-
-            if (
-              sender.track
-            ) {
-
-              sender.track.stop();
-
-            }
-
-          }
-        );
-
 
       peerConnection.close();
 
@@ -2181,80 +2367,13 @@ function cleanupVoice() {
     "speaking"
   );
 
-}
 
-
-/* =========================================================
-   PARTICLES
-   ========================================================= */
-
-function createParticles() {
-
-  const container =
-    document.getElementById(
-      "particles"
-    );
-
-
-  const count =
-    window.innerWidth >= 1800
-      ? 80
-      : 50;
-
-
-  for (
-    let i = 0;
-    i < count;
-    i++
-  ) {
-
-    const particle =
-      document.createElement(
-        "div"
-      );
-
-
-    particle.className =
-      "particle";
-
-
-    particle.style.left =
-      Math.random() *
-      100 +
-      "%";
-
-
-    particle.style.top =
-      Math.random() *
-      100 +
-      "%";
-
-
-    particle.style.animationDuration =
-      (
-        8 +
-        Math.random() * 15
-      ) +
-      "s";
-
-
-    particle.style.animationDelay =
-      (
-        -Math.random() * 15
-      ) +
-      "s";
-
-
-    container.appendChild(
-      particle
-    );
-
-  }
+  document.getElementById(
+    "finishButton"
+  ).disabled =
+    true;
 
 }
-
-
-createParticles();
 
 </script>
 
